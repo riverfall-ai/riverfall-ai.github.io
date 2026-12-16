@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhukar Prasad — Riverfall AI | Cloud &amp; AI Architecture Consulting</title>
+<meta name="description" content="Madhukar Prasad, founder of Riverfall AI — Senior Cloud & AI Architect with 20+ years experience. Azure & AWS architecture, agentic AI, MLOps, multi-region DR, Zero Trust and FinOps.">
+<meta name="theme-color" content="#07080a">
+<link rel="canonical" href="https://riverfall-ai.github.io/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Social share previews (LinkedIn / X / WhatsApp) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riverfall AI — Madhukar Prasad">
+<meta property="og:url" content="https://riverfall-ai.github.io/">
+<meta property="og:title" content="Madhukar Prasad — Riverfall AI | Cloud & AI Architecture">
+<meta property="og:description" content="Azure & AWS architecture, agentic AI, MLOps, Zero Trust and FinOps — 20+ years of hands-on enterprise delivery.">
+<meta property="og:image" content="https://riverfall-ai.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- X/Twitter falls back to the og:title / og:description / og:image tags above -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://riverfall-ai.github.io/#person",
+      "name": "Madhukar Prasad",
+      "alternateName": "Maddy",
+      "jobTitle": "Senior Cloud & AI Architect",
+      "url": "https://riverfall-ai.github.io/",
+      "image": "https://riverfall-ai.github.io/assets/og-image.png",
+      "sameAs": [
+        "https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/",
+        "https://medium.com/@madhukarp31",
+        "https://github.com/madhukarp31-ai"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://riverfall-ai.github.io/#riverfall-ai",
+      "name": "Riverfall AI",
+      "alternateName": "Riverfall AI (Independent Consulting)",
+      "description": "Independent cloud and AI/ML infrastructure advisory founded by Madhukar Prasad.",
+      "url": "https://riverfall-ai.github.io/",
+      "logo": "https://riverfall-ai.github.io/assets/riverfall-ai-logo.png",
+      "foundingDate": "2023-08",
+      "founder": { "@id": "https://riverfall-ai.github.io/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "name": "Riverfall AI — Madhukar Prasad",
+      "url": "https://riverfall-ai.github.io/",
+      "publisher": { "@id": "https://riverfall-ai.github.io/#person" }
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07080a;--bg2:#0d0f12;--bg3:#111418;--bg4:#181c22;
+  --border:#1e2228;--border2:#252b33;
+  --text:#e8eaed;--text2:#9aa0ab;--text3:#5a6170;
+  --accent:#4f8ef7;--accent2:#2563eb;--accent-glow:rgba(79,142,247,0.15);
+  --green:#22c55e;--amber:#f59e0b;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Sora',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(7,8,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:1.1rem 4rem}
+.logo{font-family:var(--sans);font-weight:700;font-size:1.05rem;color:var(--text);letter-spacing:-0.01em;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text2);font-size:0.78rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:0.55rem 1.4rem;border-radius:4px;font-size:0.75rem!important;font-weight:600!important;letter-spacing:0.06em!important;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--accent2)!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:8rem 4rem 6rem;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(37,99,235,0.12) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(79,142,247,0.06) 0%,transparent 60%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:0.3;pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:2rem}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero-title{font-family:var(--serif);font-size:clamp(3rem,6vw,5.5rem);line-height:1.05;letter-spacing:-0.02em;max-width:820px;margin-bottom:1.75rem;font-weight:700}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:1.05rem;color:var(--text2);max-width:560px;line-height:1.8;font-weight:300;margin-bottom:3rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:5rem}
+.btn-primary{background:var(--accent);color:#fff;padding:0.85rem 2rem;text-decoration:none;font-size:0.85rem;font-weight:600;letter-spacing:0.05em;border-radius:4px;transition:background 0.2s;text-transform:uppercase}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{border:1px solid var(--border2);color:var(--text2);padding:0.85rem 2rem;text-decoration:none;font-size:0.85rem;font-weight:400;letter-spacing:0.05em;border-radius:4px;transition:all 0.2s;text-transform:uppercase}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;max-width:600px;background:var(--bg2)}
+.hero-stat{flex:1;padding:1.5rem 2rem;border-right:1px solid var(--border)}
+.hero-stat:last-child{border-right:none}
+.stat-num{font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--text);line-height:1}
+.stat-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-top:0.4rem}
+
+/* LOGO STRIP */
+.logo-strip{padding:2rem 4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:3rem;overflow:hidden;background:var(--bg2)}
+.strip-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);white-space:nowrap;flex-shrink:0}
+.strip-items{display:flex;gap:2.5rem;flex-wrap:wrap;align-items:center}
+.strip-tech{font-size:0.78rem;font-weight:600;color:var(--text3);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:color 0.2s}
+.strip-tech:hover{color:var(--accent)}
+
+/* SERVICES */
+.section{padding:6rem 4rem}
+.section-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.25rem}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin-bottom:1rem}
+.section-sub{font-size:0.95rem;color:var(--text2);max-width:520px;line-height:1.75;font-weight:300;margin-bottom:3.5rem}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.service-card{background:var(--bg2);padding:2.5rem;transition:background 0.2s;cursor:default}
+.service-card:hover{background:var(--bg3)}
+.service-icon{width:44px;height:44px;border:1px solid var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:1.5rem;background:var(--bg3)}
+.service-name{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.6rem}
+.service-title{font-family:var(--serif);font-size:1.3rem;color:var(--text);margin-bottom:0.85rem;line-height:1.25}
+.service-desc{font-size:0.875rem;color:var(--text2);line-height:1.75;font-weight:300}
+.service-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.25rem}
+.tag{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);background:var(--bg4);border:1px solid var(--border);padding:0.25rem 0.65rem;border-radius:2px}
+
+/* ARTICLES */
+.articles-section{padding:6rem 4rem;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+.see-all{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;font-weight:600;transition:opacity 0.2s}
+.see-all:hover{opacity:0.7}
+.articles-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.article-hero{background:var(--bg);padding:3rem;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;position:relative;overflow:hidden}
+.article-hero-diagram{position:relative;display:block;width:100%;max-width:600px;height:auto;margin:auto 0;padding-bottom:2rem;opacity:.9}
+.article-hero .article-cat{align-self:flex-start}
+.article-hero-diagram .d-box{fill:var(--bg3);stroke:var(--border2)}
+.article-hero-diagram .d-hi{stroke:var(--accent)}
+.article-hero-diagram .d-txt{fill:var(--text2)}
+.article-hero-diagram .d-line{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.7}
+.article-hero-diagram .d-cap{fill:var(--text3);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.article-hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,0.08) 0%,transparent 60%);pointer-events:none}
+.article-cat{display:inline-block;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:#fff;background:var(--accent);padding:0.3rem 0.75rem;border-radius:2px;margin-bottom:1rem;font-weight:600}
+.article-hero-title{font-family:var(--serif);font-size:1.75rem;line-height:1.2;letter-spacing:-0.02em;color:var(--text);margin-bottom:1rem;cursor:pointer;text-decoration:none;display:block}
+.article-hero-title:hover{color:var(--accent)}
+.article-hero-excerpt{font-size:0.875rem;color:var(--text2);line-height:1.75;font-weight:300;margin-bottom:1.5rem}
+.article-meta{font-size:0.72rem;color:var(--text3);letter-spacing:0.04em}
+.article-stack{background:var(--bg3);display:flex;flex-direction:column}
+.article-mini{padding:1.5rem 1.75rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;display:flex;flex-direction:column;gap:0.4rem;text-decoration:none}
+.article-mini:last-child{border-bottom:none}
+.article-mini:hover{background:var(--bg4)}
+.mini-cat{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.mini-title{font-family:var(--serif);font-size:0.98rem;color:var(--text);line-height:1.35}
+.mini-meta{font-size:0.7rem;color:var(--text3)}
+
+/* CASE STUDIES */
+.cases-section{padding:6rem 4rem}
+.cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem}
+.case-card{background:var(--bg2);padding:2.5rem;position:relative;overflow:hidden;transition:background 0.2s}
+.case-card:hover{background:var(--bg3)}
+.case-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);opacity:0;transition:opacity 0.2s}
+.case-card:hover::before{opacity:1}
+.case-index{font-family:var(--serif);font-size:4rem;font-weight:700;color:var(--border2);line-height:1;position:absolute;top:1.5rem;right:1.75rem}
+.case-client{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:0.5rem}
+.case-title{font-family:var(--serif);font-size:1.15rem;color:var(--text);line-height:1.3;margin-bottom:1rem}
+.case-desc{font-size:0.83rem;color:var(--text2);line-height:1.7;font-weight:300}
+.case-result{display:flex;align-items:center;gap:0.5rem;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border);font-size:0.75rem;color:var(--green);letter-spacing:0.04em}
+.result-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+/* PROCESS */
+.process-section{padding:6rem 4rem;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem}
+.process-step{background:var(--bg2);padding:2rem 1.75rem;transition:background 0.2s}
+.process-step:hover{background:var(--bg3)}
+.step-num{font-family:var(--serif);font-size:0.85rem;color:var(--accent);font-weight:700;margin-bottom:1rem;letter-spacing:0.05em}
+.step-title{font-family:var(--serif);font-size:1.1rem;color:var(--text);margin-bottom:0.6rem;line-height:1.2}
+.step-desc{font-size:0.82rem;color:var(--text2);line-height:1.7;font-weight:300}
+
+/* ABOUT */
+.about-section{padding:6rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;border-bottom:1px solid var(--border)}
+.about-right{display:flex;flex-direction:column;gap:1.5rem}
+.about-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;line-height:1.15;letter-spacing:-0.02em;margin-bottom:1rem}
+.about-body{font-size:0.92rem;color:var(--text2);line-height:1.85;font-weight:300;margin-bottom:1.5rem}
+.about-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.cred-row{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);transition:border-color 0.2s}
+.cred-row:hover{border-color:var(--border2)}
+.cred-ico{width:36px;height:36px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.cred-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);font-weight:600;margin-bottom:0.2rem}
+.cred-value{font-size:0.82rem;color:var(--text2);line-height:1.5}
+
+/* CTA */
+.cta-section{padding:8rem 4rem;text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(37,99,235,0.1) 0%,transparent 70%);pointer-events:none}
+.cta-label{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.5rem}
+.cta-title{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:1.25rem;line-height:1.1}
+.cta-title em{font-style:italic;color:var(--accent)}
+.cta-sub{font-size:1rem;color:var(--text2);max-width:500px;margin:0 auto 2.5rem;line-height:1.8;font-weight:300}
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* SUBSCRIBE */
+.subscribe-row{margin-top:2.5rem}
+.subscribe-label{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:0.75rem}
+.subscribe-form{display:flex;gap:0;max-width:380px;margin:0 auto;border:1px solid var(--border2);border-radius:4px;overflow:hidden;background:var(--bg2)}
+.subscribe-form input{flex:1;border:none;padding:0.75rem 1rem;font-family:var(--sans);font-size:0.85rem;background:transparent;color:var(--text);outline:none}
+.subscribe-form input::placeholder{color:var(--text3)}
+.subscribe-form button{background:var(--accent);color:#fff;border:none;padding:0.75rem 1.25rem;font-family:var(--sans);font-size:0.78rem;font-weight:600;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;transition:background 0.2s}
+.subscribe-form button:hover{background:var(--accent2)}
+
+/* FOOTER */
+footer{padding:2.5rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg2)}
+.foot-logo{font-family:var(--sans);font-weight:700;font-size:1rem;color:var(--text);text-decoration:none}
+.foot-logo span{color:var(--accent)}
+.foot-copy{font-size:0.72rem;color:var(--text3);letter-spacing:0.04em}
+.foot-links{display:flex;gap:2rem}
+.foot-links a{font-size:0.72rem;color:var(--text3);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s}
+.foot-links a:hover{color:var(--accent)}
+
+/* ===== ADDITIONS (v2) ===== */
+/* Accessibility: visible keyboard focus + skip link */
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:0.6rem 1rem;z-index:300;text-decoration:none;font-size:0.8rem}
+.skip-link:focus{left:1rem;top:1rem}
+/* Buttons that open the Cal.com booking modal */
+button.btn-primary,button.btn-ghost,button.nav-cta,button.inline-cta{border:none;cursor:pointer;font-family:var(--sans)}
+button.btn-ghost{background:transparent;border:1px solid var(--border2)}
+button.nav-cta{line-height:1.6;text-transform:uppercase}
+/* Hero: keep text above the decorative grid (grid previously painted over headline/buttons) */
+.hero>*:not(.hero-bg):not(.hero-grid):not(.hero-float){position:relative;z-index:1}
+/* Hero: floating tech-stack marks (decorative) */
+.hero-float{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.float-tag{position:absolute;font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);border:1px solid var(--border2);border-radius:999px;padding:0.3rem 0.8rem;background:rgba(13,15,18,0.6);opacity:0.55;animation:drift 9s ease-in-out infinite}
+.float-tag:nth-child(2n){animation-duration:11s;animation-delay:-3s}
+.float-tag:nth-child(3n){animation-duration:13s;animation-delay:-6s}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* Services: productised offer + per-card CTA */
+.service-offer{display:inline-flex;align-items:center;gap:0.45rem;margin-top:1.25rem;font-size:0.72rem;color:var(--text);background:var(--accent-glow);border:1px solid rgba(79,142,247,0.35);border-radius:3px;padding:0.35rem 0.75rem;letter-spacing:0.03em}
+.service-offer b{color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;font-size:0.62rem}
+.inline-cta{display:inline-block;margin-top:1.1rem;background:none;padding:0;color:var(--accent);font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;transition:opacity 0.2s}
+.inline-cta:hover{opacity:0.7}
+.service-foot{display:flex;flex-direction:column;align-items:flex-start}
+/* Mid-page CTA band */
+.cta-band{margin-top:3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:1.75rem 2rem;border:1px solid var(--border2);border-radius:6px;background:linear-gradient(90deg,rgba(37,99,235,0.1),transparent)}
+.cta-band p{font-family:var(--serif);font-size:1.25rem;color:var(--text);line-height:1.3}
+.cta-band span{display:block;font-family:var(--sans);font-size:0.82rem;color:var(--text2);font-weight:300;margin-top:0.3rem}
+/* About: portrait + certification chips */
+.about-head{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem}
+.avatar{width:84px;height:84px;border-radius:50%;flex-shrink:0;border:2px solid var(--border2);background:linear-gradient(135deg,var(--accent2),#0ea5e9);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.8rem;font-weight:700;color:#fff;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar-meta{font-size:0.8rem;color:var(--text2);line-height:1.5}
+.avatar-meta strong{display:block;color:var(--text);font-size:1rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.35rem}
+.chip{font-size:0.72rem;color:var(--text2);background:var(--bg3);border:1px solid var(--border2);border-radius:3px;padding:0.25rem 0.6rem;line-height:1.4}
+.chip.az{border-left:2px solid #0ea5e9}.chip.aws{border-left:2px solid var(--amber)}.chip.oth{border-left:2px solid var(--green)}
+.chips-note{font-size:0.68rem;color:var(--text3);margin-top:0.5rem}
+.chips-note a{color:var(--accent);text-decoration:none}.chips-note a:hover{opacity:0.7}
+.cert-group{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);font-weight:600;margin-top:0.75rem}
+.cert-group:first-child{margin-top:0.2rem}
+.chip-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.66rem;color:var(--text);opacity:0.75}
+.cert-earlier{font-size:0.72rem;color:var(--text3);margin-top:0.75rem}.cert-earlier b{color:var(--text2);font-weight:600}
+/* Certifications section */
+.certs-section{border-top:1px solid var(--border);background:var(--bg)}
+.cert-stats{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;max-width:720px;background:var(--bg2);margin-bottom:3rem}
+.cert-stats div{flex:1;padding:1.1rem 1.5rem;border-right:1px solid var(--border)}.cert-stats div:last-child{border-right:none}
+.cert-stats b{display:block;font-family:var(--serif);font-size:1.8rem;line-height:1;color:var(--text)}
+.cert-stats span{font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3)}
+.cert-h{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text2);font-weight:600;margin:2.25rem 0 0.9rem}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0.75rem}
+.cert-card{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:6px;padding:1rem 1.1rem;transition:background 0.2s,border-color 0.2s}
+.cert-card:hover{background:var(--bg3);border-color:var(--border2)}
+.cert-card.az{border-left-color:#0ea5e9}.cert-card.aws{border-left-color:var(--amber)}
+.cc-top{display:flex;justify-content:space-between;gap:0.5rem;min-height:1rem}
+.cc-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.04em}
+.cc-name{font-size:0.9rem;font-weight:600;color:var(--text);line-height:1.35;margin:0.3rem 0 0.35rem}
+.cc-meta{font-size:0.72rem;color:var(--text3)}
+.cert-earlier-wrap{margin-top:2.5rem;border:1px solid var(--border);border-radius:6px;background:var(--bg2);padding:1rem 1.25rem}
+.cert-earlier-wrap summary{cursor:pointer;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);font-weight:600}
+.cert-legacy{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0.4rem 2rem;margin-top:1rem}
+.cert-legacy li{display:flex;justify-content:space-between;gap:1rem;font-size:0.8rem;color:var(--text2);border-bottom:1px dashed var(--border);padding:0.35rem 0}
+.cert-legacy em{font-style:normal;color:var(--text3);font-size:0.72rem;white-space:nowrap}
+@media(max-width:900px){.certs-section{padding:4rem 1.5rem}.cert-stats{flex-wrap:wrap}.cert-stats div{min-width:50%;border-bottom:1px solid var(--border)}}
+@media (prefers-reduced-motion:reduce){.float-tag,.eyebrow-dot{animation:none}html{scroll-behavior:auto}}
+
+/* RESPONSIVE */
+@media(max-width:1280px){.hero-float{display:none}}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.5rem}
+  .hero{padding:6rem 1.5rem 4rem}
+  .hero-stats{flex-wrap:wrap}
+  .hero-stat{min-width:50%}
+  .logo-strip{padding:1.5rem;flex-direction:column;align-items:flex-start;gap:1rem}
+  .section{padding:4rem 1.5rem}
+  .services-grid{grid-template-columns:1fr}
+  .articles-section{padding:4rem 1.5rem}
+  .articles-layout{grid-template-columns:1fr}
+  .cases-section{padding:4rem 1.5rem}
+  .cases-grid{grid-template-columns:1fr}
+  .process-section{padding:4rem 1.5rem}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .about-section{padding:4rem 1.5rem;grid-template-columns:1fr;gap:3rem}
+  .cta-section{padding:5rem 1.5rem}
+  footer{padding:2rem 1.5rem;flex-direction:column;gap:1rem;text-align:center}
+  .foot-links{justify-content:center}
+}
+@media(max-width:720px){
+  /* Mobile nav: keep logo + booking button only (prevents clipped links) */
+  .nav-links a:not(.nav-cta){display:none}
+  .logo{font-size:0.92rem;white-space:nowrap}
+  .nav-cta{white-space:nowrap;padding:0.5rem 1rem!important}
+  .section-header{flex-direction:column;align-items:flex-start;gap:1rem}
+  .cta-band{padding:1.5rem}
+}
+@media(max-width:600px){
+  .process-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column}
+  .hero-stat{border-right:none;border-bottom:1px solid var(--border)}
+  .hero-stat:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="logo">MADHUKAR PRASAD<span>.</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#cases">Case Studies</a>
+    <a href="#articles">Articles</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#about">About</a>
+    <button type="button" class="nav-cta" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Let's Connect</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="main">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-float" aria-hidden="true">
+    <span class="float-tag" style="top:17%;right:12%">Azure</span>
+    <span class="float-tag" style="top:25%;right:4%">Terraform</span>
+    <span class="float-tag" style="top:34%;right:15%">AKS</span>
+    <span class="float-tag" style="top:43%;right:5%">MLflow</span>
+    <span class="float-tag" style="top:9%;right:4%">Azure OpenAI</span>
+    <span class="float-tag" style="top:52%;right:13%">GitHub Actions</span>
+    <span class="float-tag" style="top:60%;right:3%">AWS</span>
+  </div>
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Cloud &amp; AI Architecture Consulting</div>
+  <h1 class="hero-title">Turning cloud ambition into <em>production-grade</em> AI systems</h1>
+  <p class="hero-sub">Azure &amp; AWS architecture, agentic AI, MLOps, Zero Trust and FinOps — from 20+ years of hands-on enterprise delivery across the USA, UK, Europe and Asia.</p>
+  <div class="hero-actions">
+    <button type="button" class="btn-primary" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Let's Connect</button>
+    <a href="#services" class="btn-ghost">Explore Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">ML Workspaces</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">99%</div>
+      <div class="stat-label">MLOps Platform Adoption</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">~15%</div>
+      <div class="stat-label">Avg Cost Reduction</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STRIP -->
+<div class="logo-strip">
+  <span class="strip-label">Tech stack</span>
+  <div class="strip-items">
+    <span class="strip-tech">Azure</span>
+    <span class="strip-tech">AWS</span>
+    <span class="strip-tech">Kubernetes</span>
+    <span class="strip-tech">Terraform</span>
+    <span class="strip-tech">Azure ML</span>
+    <span class="strip-tech">Azure OpenAI</span>
+    <span class="strip-tech">AI Foundry</span>
+    <span class="strip-tech">MLflow</span>
+    <span class="strip-tech">GitHub Actions</span>
+    <span class="strip-tech">Docker</span>
+    <span class="strip-tech">Prometheus</span>
+    <span class="strip-tech">Grafana</span>
+    <span class="strip-tech">Python</span>
+    <span class="strip-tech">EKS</span>
+    <span class="strip-tech">CloudWatch</span>
+  </div>
+</div>
+
+<!-- INDUSTRIES STRIP -->
+<div class="logo-strip">
+  <span class="strip-label">Industries</span>
+  <div class="strip-items">
+    <span class="strip-tech">Logistics</span>
+    <span class="strip-tech">Energy</span>
+    <span class="strip-tech">Professional Services</span>
+    <span class="strip-tech">Healthcare</span>
+    <span class="strip-tech">Digital Publishing</span>
+    <span class="strip-tech">Food Processing</span>
+    <span class="strip-tech">Nonprofit</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What I do</div>
+  <h2 class="section-title">Practical cloud &amp; AI,<br>proven outcomes</h2>
+  <p class="section-sub">Every engagement is built around clear success criteria, real architecture decisions, and a path to production — not slides and theory.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <div class="service-name">Cloud Architecture</div>
+      <h3 class="service-title">Enterprise-scale Azure &amp; AWS platform design</h3>
+      <p class="service-desc">Landing zones, hub-spoke networking, hybrid connectivity, DR design, and platform modernization aligned to your RPO/RTO and compliance requirements.</p>
+      <div class="service-tags"><span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Hub-Spoke</span><span class="tag">ASR</span></div>
+      <div class="service-foot"><span class="service-offer"><b>Offer</b> Landing Zone &amp; DR Blueprint</span><button type="button" class="inline-cta" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Discuss this →</button></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔁</div>
+      <div class="service-name">MLOps &amp; ML Platforms</div>
+      <h3 class="service-title">End-to-end ML pipelines from training to production</h3>
+      <p class="service-desc">Build, manage, and scale ML workspaces with CI/CD automation, model lifecycle management, experiment tracking, and drift detection — all production-grade.</p>
+      <div class="service-tags"><span class="tag">Azure ML</span><span class="tag">AKS</span><span class="tag">GitHub Actions</span><span class="tag">MLflow</span></div>
+      <div class="service-foot"><span class="service-offer"><b>Offer</b> MLOps Platform Accelerator</span><button type="button" class="inline-cta" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Discuss this →</button></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <div class="service-name">Zero Trust Security</div>
+      <h3 class="service-title">Identity, network &amp; workload security architecture</h3>
+      <p class="service-desc">Implement Zero Trust across IAM/RBAC, private endpoints, Managed Identity, Key Vault, policy-as-code, and Defender for Cloud with measurable security posture improvement — mapped to SOC 2 and ISO 27001 controls.</p>
+      <div class="service-tags"><span class="tag">Zero Trust</span><span class="tag">RBAC</span><span class="tag">Key Vault</span><span class="tag">NSG</span><span class="tag">SOC 2</span><span class="tag">ISO 27001</span></div>
+      <div class="service-foot"><span class="service-offer"><b>Offer</b> Zero Trust &amp; Compliance Readiness Assessment</span><button type="button" class="inline-cta" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Discuss this →</button></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💰</div>
+      <div class="service-name">FinOps &amp; Cost Governance</div>
+      <h3 class="service-title">Cloud cost visibility, rightsizing &amp; tagging compliance</h3>
+      <p class="service-desc">Structured FinOps practice with autoscaling policies, resource governance, tagging frameworks, and actionable cost reduction — typically 10–20% savings within 90 days.</p>
+      <div class="service-tags"><span class="tag">FinOps</span><span class="tag">Autoscaling</span><span class="tag">VMSS</span><span class="tag">Cost Mgmt</span></div>
+      <div class="service-foot"><span class="service-offer"><b>Offer</b> Cloud Cost Saver — 90-day review</span><button type="button" class="inline-cta" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Discuss this →</button></div>
+    </div>
+    <div class="service-card" style="grid-column:1 / -1">
+      <div class="service-icon">🤖</div>
+      <div class="service-name">GenAI, RAG &amp; Agentic AI</div>
+      <h3 class="service-title">LLM and agent systems, from prototype to governed production</h3>
+      <p class="service-desc">RAG and multi-agent solutions on Azure OpenAI, AI Foundry and AI Search, built inside secure landing zones — with the guardrails GenAI needs in production: private networking, managed identity, content safety, Responsible AI controls and token-level cost governance. MLflow lifecycle management and AKS-hosted inference where custom models are involved.</p>
+      <div class="service-tags"><span class="tag">Azure OpenAI</span><span class="tag">AI Foundry</span><span class="tag">AI Search</span><span class="tag">RAG</span><span class="tag">Multi-Agent</span><span class="tag">MLflow</span></div>
+      <div class="service-foot"><span class="service-offer"><b>Offer</b> RAG &amp; Agent Launchpad — prototype to production</span><button type="button" class="inline-cta" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Discuss this →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles-section" id="articles">
+  <div class="section-header">
+    <div>
+      <div class="section-label">From the blog</div>
+      <h2 class="section-title">Latest thinking</h2>
+    </div>
+    <a href="https://medium.com/@madhukarp31" target="_blank" class="see-all">All Articles →</a>
+  </div>
+  <div class="articles-layout">
+    <div class="article-hero">
+      <div class="article-hero-bg"></div>
+      <svg class="article-hero-diagram" viewBox="0 0 520 150" aria-hidden="true">
+        <g font-family="Sora, sans-serif" font-size="11" text-anchor="middle">
+          <rect x="4" y="20" width="96" height="40" rx="8" class="d-box"/><text x="52" y="44" class="d-txt">Invoices</text>
+          <rect x="140" y="0" width="120" height="40" rx="8" class="d-box d-hi"/><text x="200" y="24" class="d-txt">OCR pipeline</text>
+          <rect x="140" y="50" width="120" height="40" rx="8" class="d-box d-hi"/><text x="200" y="74" class="d-txt">Doc Intelligence</text>
+          <rect x="300" y="20" width="96" height="40" rx="8" class="d-box"/><text x="348" y="44" class="d-txt">FastAPI</text>
+          <rect x="420" y="20" width="96" height="40" rx="8" class="d-box"/><text x="468" y="44" class="d-txt">Validated JSON</text>
+          <path d="M100 40 H120 V20 H140 M120 40 V70 H140 M260 20 H280 V40 H300 M260 70 H280 V40 M396 40 H420" class="d-line"/>
+          <text x="260" y="130" class="d-cap">two extraction paths · one validation layer</text>
+        </g>
+      </svg>
+      <span class="article-cat">GenAI</span>
+      <a href="https://www.linkedin.com/pulse/building-dual-pipeline-ai-invoice-extraction-system-prasad-maddy--t62hc/" target="_blank" class="article-hero-title">Building a dual-pipeline AI invoice extraction system</a>
+      <p class="article-hero-excerpt">Designed and developed an AI-driven invoice processing system to automate extraction of structured data from unstructured documents — using OCR and Azure AI Document Intelligence, with a scalable Python/FastAPI layer for parsing, validation, and error-handling.</p>
+      <div class="article-meta">Madhukar Prasad &nbsp;&middot;&nbsp; LinkedIn &nbsp;&middot;&nbsp; Feb 2026</div>
+    </div>
+    <div class="article-stack">
+      <a href="https://medium.com/@madhukarp31/building-end-to-end-mlops-on-azure-ml-with-azure-devops-df6da0075836" target="_blank" class="article-mini">
+        <span class="mini-cat">MLOps &middot; Azure</span>
+        <p class="mini-title">Building end-to-end MLOps on Azure ML with Azure DevOps</p>
+        <span class="mini-meta">6 min &middot; Nov 2026</span>
+      </a>
+      <a href="https://medium.com/@madhukarp31/push-train-approve-deploy-hardening-an-end-to-end-mlops-pipeline-on-aws-sagemaker-41b12c9412f6" target="_blank" class="article-mini">
+        <span class="mini-cat">MLOps &middot; AWS</span>
+        <p class="mini-title">Push → Train → Approve → Deploy: hardening an end-to-end MLOps pipeline on AWS SageMaker</p>
+        <span class="mini-meta">5 min &middot; Oct 2026</span>
+      </a>
+      <a href="https://medium.com/@madhukarp31/my-dp-100-capstone-journey-building-and-registering-a-machine-learning-model-on-azure-ml-4e93ee7c326d" target="_blank" class="article-mini">
+        <span class="mini-cat">Azure ML</span>
+        <p class="mini-title">My DP-100 capstone journey: building and registering a machine learning model on Azure ML</p>
+        <span class="mini-meta">2 min &middot; Aug 2025</span>
+      </a>
+      <a href="https://medium.com/@madhukarp31/deploying-a-dockerized-python-app-on-azure-app-service-with-terraform-d031611b368c" target="_blank" class="article-mini">
+        <span class="mini-cat">Cloud Architecture</span>
+        <p class="mini-title">Deploying a Dockerized Python app on Azure App Service with Terraform</p>
+        <span class="mini-meta">3 min &middot; Jun 2025</span>
+      </a>
+      <a href="https://medium.com/@madhukarp31/deploy-your-first-web-server-on-aws-using-terraform-c288c9859af9" target="_blank" class="article-mini">
+        <span class="mini-cat">Terraform</span>
+        <p class="mini-title">Deploy your first web server on AWS using Terraform</p>
+        <span class="mini-meta">2 min &middot; Mar 2025</span>
+      </a>
+      <a href="https://medium.com/@madhukarp31/how-to-create-a-vpc-and-subnets-on-aws-using-terraform-276c8a03b878" target="_blank" class="article-mini">
+        <span class="mini-cat">AWS Networking</span>
+        <p class="mini-title">How to create a VPC and subnets on AWS using Terraform</p>
+        <span class="mini-meta">2 min &middot; Mar 2025</span>
+      </a>
+      <a href="https://medium.com/@madhukarp31/azure-key-vault-enhancing-cloud-security-af07eba1618c" target="_blank" class="article-mini">
+        <span class="mini-cat">Cloud Security</span>
+        <p class="mini-title">Azure Key Vault: enhancing cloud security</p>
+        <span class="mini-meta">2 min &middot; Feb 2025</span>
+      </a>
+      <a href="https://medium.com/@madhukarp31/deploying-a-secure-and-scalable-owncloud-solution-on-aws-38f61b156aa6" target="_blank" class="article-mini">
+        <span class="mini-cat">AWS</span>
+        <p class="mini-title">Deploying a secure and scalable OwnCloud solution on AWS</p>
+        <span class="mini-meta">4 min &middot; Feb 2025</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases-section" id="cases">
+  <div class="section-label">Real work</div>
+  <h2 class="section-title">Case studies</h2>
+  <div class="cases-grid">
+    <div class="case-card">
+      <div class="case-index">01</div>
+      <div class="case-client">Healthcare &middot; US &middot; via Harbinger Group</div>
+      <h3 class="case-title">Cross-region disaster recovery for an IIS-based Azure platform</h3>
+      <p class="case-desc">Architected ASR failover for 8+ VMs (Web, SQL, Admin, Asset) across South Central &rarr; North Central US. Designed staged failover sequencing with validated replication health and full test failover.</p>
+      <div class="case-result"><span class="result-dot"></span>RPO &lt;15 min &middot; RTO &lt;1 hr achieved</div>
+    </div>
+    <div class="case-card">
+      <div class="case-index">02</div>
+      <div class="case-client">Logistics &middot; US &middot; C.H. Robinson</div>
+      <h3 class="case-title">Enterprise MLOps platform for a global supply chain leader</h3>
+      <p class="case-desc">Built and managed 100+ Azure ML workspaces across 4 environments. Standardized CI/CD with GitHub Actions and Terraform for reproducible, secure ML deployments at scale, and built FastAPI inference services on AKS with zero-downtime rolling updates and horizontal scaling.</p>
+      <div class="case-result"><span class="result-dot"></span>~15% cloud cost reduction achieved</div>
+    </div>
+    <div class="case-card">
+      <div class="case-index">03</div>
+      <div class="case-client">Energy &middot; US &middot; via BCG Digital Ventures</div>
+      <h3 class="case-title">Securing Azure APIM within VNets for a digital transformation</h3>
+      <p class="case-desc">Designed a hub-and-spoke network with VNet peering and VPN for hybrid connectivity to on-premises SAP. Automated Terraform modules for APIM and spoke VNets, and moved three business-critical applications into private networking with Zero Trust guardrails and NSG policies.</p>
+      <div class="case-result"><span class="result-dot"></span>Enterprise security compliance met</div>
+    </div>
+    <div class="case-card">
+      <div class="case-index">04</div>
+      <div class="case-client">Nonprofit &middot; Global &middot; via Riverfall AI</div>
+      <h3 class="case-title">End-to-end Azure assessment and modernization roadmap</h3>
+      <p class="case-desc">Inventoried 200+ Azure resources across VMs, storage, SQL, web apps, Cosmos DB, and API Management. Identified 55 high-impact security risks and recommended hub-spoke segmentation, Azure Firewall, Private Endpoints and IAM hardening (MFA, RBAC, Conditional Access) with Defender for Cloud and Sentinel. Delivered a 4-stage, 12+ month roadmap across 9+ workstreams, aligned to Microsoft CAF, SOC 2 and ISO 27001.</p>
+      <div class="case-result"><span class="result-dot"></span>Roadmap delivered &middot; FinOps quick wins projected to cut compute costs 30&ndash;50%</div>
+    </div>
+    <div class="case-card">
+      <div class="case-index">05</div>
+      <div class="case-client">Food Processing &middot; US &middot; via Riverfall AI</div>
+      <h3 class="case-title">Scaling an MLOps platform from pilot to company-wide production</h3>
+      <p class="case-desc">Built CI/CD/CT pipelines on Azure ML and MLflow, added drift monitoring and automated retraining, and hardened AKS model serving with Terraform-provisioned RBAC, managed identities and private networking.</p>
+      <div class="case-result"><span class="result-dot"></span>Model deployment ~6 months &rarr; under 3 weeks &middot; 99% adoption</div>
+    </div>
+    <div class="case-card">
+      <div class="case-index">06</div>
+      <div class="case-client">Digital Publishing &middot; US &middot; via Harbinger Group</div>
+      <h3 class="case-title">NIST-aligned security assessment of a multi-vendor Azure estate</h3>
+      <p class="case-desc">Assessed a 70+ resource Azure estate shared by client, vendor and internal teams, using Defender for Cloud gap analysis. Scoped 9+ remediation workstreams and presented the roadmap to executives.</p>
+      <div class="case-result"><span class="result-dot"></span>9+ remediation workstreams scoped &middot; quick wins projected to cut compute costs 30&ndash;50%</div>
+    </div>
+    <div class="case-card">
+      <div class="case-index">07</div>
+      <div class="case-client">Logistics &middot; US &middot; Transportation enterprise</div>
+      <h3 class="case-title">Cloud-native CI/CD and AKS adoption across 25+ applications</h3>
+      <p class="case-desc">Built YAML pipelines in Azure DevOps to containerise and deploy applications to AKS, and provisioned Azure DevTest Labs with reusable VM and SQL images for 25+ apps. Ran migrations with Azure Migrate and Site Recovery, rightsizing VMs and storage across regions.</p>
+      <div class="case-result"><span class="result-dot"></span>~25% improvement in system reliability</div>
+    </div>
+    <div class="case-card">
+      <div class="case-index">08</div>
+      <div class="case-client">Consumer Healthcare &middot; US &middot; Multi-region platform</div>
+      <h3 class="case-title">Multi-region network and edge security on Azure</h3>
+      <p class="case-desc">Designed Central US and East US VNets with Azure Firewall, NAT Gateway, load balancers and Application Gateway (WAFv2). Automated provisioning with reusable Terraform modules and Azure DevOps, and secured VM access with Azure Bastion and Defender for Cloud.</p>
+      <div class="case-result"><span class="result-dot"></span>Secured ingress and egress across two regions</div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <p>Facing a similar challenge?<span>Happy to compare notes on architecture, MLOps or agentic AI — a 30-minute conversation, no slides.</span></p>
+    <button type="button" class="btn-primary" data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}'>Let's Connect</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (template — uncomment once you have 2–3 real quotes, used with permission)
+<section class="section" id="testimonials" style="border-top:1px solid var(--border)">
+  <div class="section-label">What clients say</div>
+  <h2 class="section-title">In their words</h2>
+  <div class="cases-grid" style="margin-top:2rem">
+    <div class="case-card">
+      <p class="case-desc" style="font-size:0.95rem">"Quote text here."</p>
+      <div class="case-result" style="color:var(--text2)">Name · Title · Company (or "VP Engineering, US healthcare")</div>
+    </div>
+    <div class="case-card">
+      <p class="case-desc" style="font-size:0.95rem">"Quote text here."</p>
+      <div class="case-result" style="color:var(--text2)">Name · Title · Company</div>
+    </div>
+  </div>
+</section>
+-->
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="section-label">How I work</div>
+  <h2 class="section-title">A process built for<br>clarity and results</h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num">01 — Discover</div>
+      <h3 class="step-title">Understand your landscape</h3>
+      <p class="step-desc">Cloud assessment of compute, networking, storage, and security. Identify gaps in autoscaling, DR, IAM, and governance before designing anything.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02 — Design</div>
+      <h3 class="step-title">Architecture that fits</h3>
+      <p class="step-desc">Target architecture with 3-tier hub-spoke model, private endpoints, API management, and a modernization roadmap tied to your business goals.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03 — Deploy</div>
+      <h3 class="step-title">Build and automate</h3>
+      <p class="step-desc">Terraform-driven IaC, GitHub Actions CI/CD, containerised workloads on AKS, and ML pipelines from training to production-grade inference.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04 — Operate</div>
+      <h3 class="step-title">Observe and optimise</h3>
+      <p class="step-desc">Azure Monitor, Prometheus, Grafana, and Defender for Cloud. Drift detection, cost governance, and FinOps practices baked in from day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section certs-section" id="certifications">
+  <div class="section-label">Certifications</div>
+  <h2 class="section-title">Certified across <em style="font-style:italic;color:var(--accent)">Azure, AWS</em> &amp; DevOps.</h2>
+  <p class="section-sub">14 active professional certifications, plus AWS microcredentials and partner badges earned through hands-on exam labs. Earlier credentials go back to Windows Server 2003.</p>
+  <div class="cert-stats">
+    <div><b>11</b><span>Microsoft &amp; GitHub</span></div>
+    <div><b>2</b><span>AWS certified</span></div>
+    <div><b>9</b><span>Badges &amp; courses</span></div>
+    <div><b>20+</b><span>Years certifying</span></div>
+  </div>
+  <h3 class="cert-h">Microsoft Certified · Azure &amp; GitHub</h3>
+  <div class="cert-grid"><div class="cert-card az"><div class="cc-top"></div><div class="cc-name">Azure Solutions Architect Expert</div><div class="cc-meta">Microsoft · Valid to Dec 2027</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-400</span></div><div class="cc-name">DevOps Engineer Expert</div><div class="cc-meta">Microsoft · Valid to Feb 2027</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">SC-500</span></div><div class="cc-name">Cloud &amp; AI Security Engineer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-300</span></div><div class="cc-name">Machine Learning Operations Engineer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-200</span></div><div class="cc-name">Azure AI Cloud Developer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-103</span></div><div class="cc-name">Azure AI Apps &amp; Agents Developer Associate</div><div class="cc-meta">Microsoft · Oct 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">GH-300</span></div><div class="cc-name">GitHub Copilot</div><div class="cc-meta">GitHub / Microsoft · Dec 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-700</span></div><div class="cc-name">Azure Network Engineer Associate</div><div class="cc-meta">Microsoft · Renewed 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-102</span></div><div class="cc-name">Azure AI Engineer Associate</div><div class="cc-meta">Microsoft · 2023</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">DP-100</span></div><div class="cc-name">Azure Data Scientist Associate</div><div class="cc-meta">Microsoft · 2023</div></div><div class="cert-card az"><div class="cc-top"></div><div class="cc-name">Azure Administrator Associate</div><div class="cc-meta">Microsoft · Renewed annually</div></div></div>
+  <h3 class="cert-h">AWS Certified</h3>
+  <div class="cert-grid"><div class="cert-card aws"><div class="cc-top"><span class="cc-code">SAA-C03</span></div><div class="cc-name">AWS Certified Solutions Architect – Associate</div><div class="cc-meta">AWS · Valid to Jul 2028</div></div><div class="cert-card aws"><div class="cc-top"><span class="cc-code">AIF-C01</span></div><div class="cc-name">AWS Certified AI Practitioner</div><div class="cc-meta">AWS</div></div></div>
+  <h3 class="cert-h">HashiCorp</h3>
+  <div class="cert-grid"><div class="cert-card oth"><div class="cc-top"><span class="cc-code">003</span></div><div class="cc-name">HashiCorp Certified: Terraform Associate</div><div class="cc-meta">HashiCorp · Valid to Mar 2027</div></div></div>
+  <h3 class="cert-h">Microcredentials, partner badges &amp; courses</h3>
+  <div class="cert-grid"><div class="cert-card aws"><div class="cc-top"><span class="cc-code">Partner badge</span></div><div class="cc-name">AWS Partner: Forward Deployed Engineer (FDE) – Validated</div><div class="cc-meta">AWS · Dec 2026</div></div><div class="cert-card aws"><div class="cc-top"><span class="cc-code">Microcredential</span></div><div class="cc-name">AWS Data Lakehouse – Demonstrated</div><div class="cc-meta">AWS · Dec 2026</div></div><div class="cert-card aws"><div class="cc-top"><span class="cc-code">Microcredential</span></div><div class="cc-name">AWS MLOps – Demonstrated</div><div class="cc-meta">AWS · Dec 2026</div></div><div class="cert-card aws"><div class="cc-top"><span class="cc-code">Microcredential</span></div><div class="cc-name">AWS Databases for Agentic AI – Demonstrated</div><div class="cc-meta">AWS · Dec 2026</div></div><div class="cert-card aws"><div class="cc-top"><span class="cc-code">Partner badge</span></div><div class="cc-name">AWS Partner: Technical Accredited</div><div class="cc-meta">AWS · Nov 2026</div></div><div class="cert-card aws"><div class="cc-top"><span class="cc-code">Partner badge</span></div><div class="cc-name">AWS Partner: Generative AI Technical</div><div class="cc-meta">AWS · Nov 2026</div></div><div class="cert-card oth"><div class="cc-top"><span class="cc-code">Course</span></div><div class="cc-name">MLOps Specialization</div><div class="cc-meta">Psitron · Jul 2026</div></div><div class="cert-card oth"><div class="cc-top"><span class="cc-code">Course</span></div><div class="cc-name">Introduction to FinOps &amp; Introduction to FOCUS</div><div class="cc-meta">FinOps Foundation · 2025–26</div></div><div class="cert-card oth"><div class="cc-top"><span class="cc-code">Badge</span></div><div class="cc-name">Hands-On Essentials: Data Warehousing</div><div class="cc-meta">Snowflake · Jan 2025</div></div></div>
+  <details class="cert-earlier-wrap">
+    <summary>Earlier &amp; retired credentials (18)</summary>
+    <ul class="cert-legacy"><li><span>MCSE: Cloud Platform &amp; Infrastructure (Charter Member)</span><em>2016 / 2017</em></li><li><span>MCSA: Cloud Platform (Charter Member)</span><em>2016</em></li><li><span>MCSA: Windows Server 2016</span><em>2017</em></li><li><span>MCSA: SQL Server 2012/2014</span><em></em></li><li><span>Microsoft Specialist: 70-532 &amp; 70-533 (Azure)</span><em>2015–16</em></li><li><span>Azure Security Engineer Associate (AZ-500)</span><em>Lapsed</em></li><li><span>MCSA: Windows Server 2012</span><em></em></li><li><span>MCSA: Windows Server 2008</span><em></em></li><li><span>MCSA: Messaging on Windows Server 2003</span><em>2007</em></li><li><span>MCSE &amp; MCSA: Windows Server 2003</span><em>2004</em></li><li><span>Microsoft Certified Trainer (MCT)</span><em>to 2018</em></li><li><span>ITIL<sup>®</sup> 4 Foundation</span><em>2019</em></li><li><span>ITIL<sup>®</sup> V3 Expert</span><em>2014</em></li><li><span>ITIL<sup>®</sup> V3 Intermediate: PPO, SO, SOA</span><em>2013</em></li><li><span>ITIL<sup>®</sup> V3 Foundation</span><em></em></li><li><span>PRINCE2<sup>®</sup> Foundation &amp; Practitioner</span><em>2013 / 2014</em></li><li><span>COBIT<sup>®</sup> 5 Foundation</span><em>2013</em></li><li><span>EXIN Cloud Computing Foundation</span><em>2015</em></li></ul>
+  </details>
+  <p class="chips-note" style="margin-top:1.5rem"><a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/details/certifications/" target="_blank" rel="noopener">Verify credentials on LinkedIn →</a></p>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div>
+    <div class="section-label">About</div>
+    <h2 class="about-title">Architect by trade.<br>Engineer at heart.</h2>
+    <div class="about-head">
+      <!-- To use a photo: add assets/headshot.jpg and replace "MP" with
+           <img src="assets/headshot.jpg" alt="Madhukar Prasad"> -->
+      <div class="avatar" role="img" aria-label="Madhukar Prasad">MP</div>
+      <div class="avatar-meta"><strong>Madhukar Prasad</strong>Cloud &amp; AI Architect · Azure &amp; AWS</div>
+    </div>
+    <p class="about-body">I like the hard middle of cloud work: the part after the architecture diagram and before production, where networking, identity, cost and ML pipelines all have to agree. I listen first, say plainly what I'd change, and leave teams with automation they can run without me.</p>
+    <p class="about-body">I'm <strong>Madhukar Prasad</strong> — a Senior Cloud &amp; AI Architect with 20+ years in IT — 10+ in enterprise cloud transformation — helping enterprises move from cloud experiments to production-grade, secure, cost-optimised AI platforms. I hold a <strong>Master of Information Systems (Cybersecurity)</strong> from the <strong>Sam M. Walton College of Business, University of Arkansas, USA</strong> (2021 – 2024) and a Graduate Certificate in Business Analytics. I've worked with clients across the USA, UK, Germany, Singapore, and India. I write about what I've actually built — not textbook theory.</p>
+    <div class="about-actions">
+      <a href="#contact" class="btn-primary" style="font-size:0.78rem;padding:0.7rem 1.5rem">Get in Touch</a>
+      <a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/" target="_blank" class="btn-ghost" style="font-size:0.78rem;padding:0.7rem 1.5rem">LinkedIn</a>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="cred-row">
+      <div class="cred-ico">🎓</div>
+      <div>
+        <div class="cred-label">Education</div>
+        <div class="cred-value">Master of Information Systems (Cybersecurity), Sam M. Walton College of Business, University of Arkansas, USA (2021 – 2024) &middot; Graduate Certificate in Business Analytics, University of Arkansas (2021 – 2022) &middot; MBA (Information Systems), Sikkim Manipal University (2011 – 2013) &middot; PGP Cloud Computing, Great Lakes Executive Learning (2024 – 2025)</div>
+      </div>
+    </div>
+    <div class="cred-row">
+      <div class="cred-ico">📜</div>
+      <div>
+        <div class="cred-label">Certifications</div>
+        <div class="cred-value">Azure Solutions Architect Expert · DevOps Engineer Expert · SC-500 · AI-300 · AI-103 · GH-300 · AWS Solutions Architect – Associate · Terraform Associate &mdash; 14 active in total. <a href="#certifications" style="color:var(--accent);text-decoration:none">See all certifications →</a></div>
+      </div>
+    </div>
+    <div class="cred-row">
+      <div class="cred-ico">🧭</div>
+      <div>
+        <div class="cred-label">Experience</div>
+        <div class="cred-value">2026 – now &middot; Senior Cloud &amp; AI Architect, Genpact<br>2025 – 26 &middot; Senior Tech Lead, Harbinger Group<br>2023 – 25 &middot; Founder, Riverfall AI<br>2022 – 23 &middot; Senior Cloud Engineer, C.H. Robinson<br>2016 – 22 &middot; Cloud &amp; infrastructure consulting, USA<br>2003 – 16 &middot; Global delivery roles, India, UK &amp; USA</div>
+      </div>
+    </div>
+    <div class="cred-row">
+      <div class="cred-ico">🌍</div>
+      <div>
+        <div class="cred-label">Available in</div>
+        <div class="cred-value">India &middot; USA &middot; UK &middot; Canada &middot; EU &middot; Singapore &middot; Australia</div>
+      </div>
+    </div>
+    <div class="cred-row">
+      <div class="cred-ico" style="padding:0;overflow:hidden"><img src="assets/riverfall-ai-logo.png" alt="Riverfall AI logo" style="width:100%;height:100%;object-fit:cover"></div>
+      <div>
+        <div class="cred-label">Consulting Practice</div>
+        <div class="cred-value">Founder, <strong>Riverfall AI</strong> — independent cloud &amp; AI/ML infrastructure advisory (Aug 2023 – Jul 2025). Founded in Northwest Arkansas during my MIS at the University of Arkansas, it ran part-time engagements, often alongside consulting partners: MLOps for a US food-processing enterprise, a security assessment and roadmap for an international nonprofit, and ML pipeline advisory (Kubernetes, Kubeflow, Terraform on Azure &amp; GCP) for an AI/ML startup.</div>
+      </div>
+    </div>
+    <div class="cred-row">
+      <div class="cred-ico">✉️</div>
+      <div>
+        <div class="cred-label">Email</div>
+        <div class="cred-value"><a href="mailto:prasadmadhukar31@gmail.com" style="color:var(--accent);text-decoration:none">prasadmadhukar31@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-label">Let's work together</div>
+  <h2 class="cta-title">Have a cloud or <em>MLOps</em><br>challenge to solve?</h2>
+  <p class="cta-sub">Whether you're designing a landing zone, fixing a broken ML pipeline, or building a Zero Trust strategy from scratch — let's talk about what's possible.</p>
+  <div class="cta-row">
+    <button data-cal-link="madhukar-prasad-ank4ea/discovery-call" data-cal-config='{"layout":"month_view"}' class="btn-primary">Let's Connect</button>
+    <a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/" target="_blank" class="btn-ghost">Connect on LinkedIn</a>
+  </div>
+  <div class="subscribe-row">
+    <p class="subscribe-label">Subscribe for new articles</p>
+    <form class="embeddable-buttondown-form subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/madhukar" method="post">
+      <input type="email" name="email" placeholder="your@email.com" required />
+      <input type="hidden" value="1" name="embed" />
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<script src="https://buttondown.com/js/embed.js"></script>
+<footer>
+  <a href="#" class="foot-logo">MADHUKAR PRASAD<span>.</span></a>
+  <p class="foot-copy">&copy; <span id="yr">2026</span> Madhukar Prasad &middot; All rights reserved</p>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/madhukarp31-ai" target="_blank">GitHub</a>
+    <a href="mailto:prasadmadhukar31@gmail.com">Email</a>
+    <a href="https://medium.com/feed/@madhukarp31" target="_blank">RSS</a>
+  </div>
+</footer>
+
+<!-- Cal.com scheduling embed -->
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", {origin:"https://cal.com"});
+  Cal("ui", {
+    styles: {branding: {brandColor: "#4f8ef7"}},
+    hideEventTypeDetails: false,
+    layout: "month_view"
+  });
+</script>
+<script>try{document.getElementById("yr").textContent=new Date().getFullYear()}catch(e){}</script>
+</body>
+</html>
