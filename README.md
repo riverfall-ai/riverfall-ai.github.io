@@ -14,8 +14,6 @@ Founded in Northwest Arkansas in 2023, Riverfall AI shares practical, hands-on k
 - **Security & governance**: Zero Trust, IAM/RBAC, Defender for Cloud
 - **FinOps**: cost visibility, rightsizing, tagging
 
-Riverfall AI is not related to Riverflow, a separate AI image-generation product.
-
 ## Links
 
 - Website: https://riverfall-ai.github.io/
