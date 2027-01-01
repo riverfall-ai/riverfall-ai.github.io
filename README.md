@@ -1,6 +1,6 @@
 # Riverfall AI
 
-**Riverfall AI** is the cloud and AI/ML infrastructure practice of **Madhukar Prasad (Maddy)**, a Cloud & AI Architect with 20+ years in enterprise IT and 10+ years in cloud transformation.
+**Riverfall AI** is the cloud and AI/ML infrastructure practice of **Madhukar Prasad (Maddy)**, a Cloud & AI Architect with 23+ years in enterprise IT and 10+ years in cloud transformation.
 
 🌐 **Website:** https://riverfall-ai.github.io/
 
