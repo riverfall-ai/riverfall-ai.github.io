@@ -380,6 +380,36 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
 .faq-item[open] summary::after{content:"−"}
 .faq-item p{font-size:0.9rem;color:var(--text2);line-height:1.8;font-weight:300;margin-top:0.75rem}
 @media(max-width:900px){.faq-section{padding:4rem 1.5rem}}
+/* Moving strips: employers/clients and tech stack */
+.co-section{padding:3rem 4rem;text-align:center;border-bottom:1px solid var(--border)}
+.co-strip{position:relative;max-width:1100px;margin:0 auto}
+.co-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text2);margin-bottom:1.25rem}
+.co-window{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.co-track{display:flex;width:max-content;animation:co-scroll 55s linear infinite}
+.co-window:hover .co-track{animation-play-state:paused}
+.co-set{display:flex;flex-shrink:0;list-style:none}
+.co-set li{width:160px;font-size:0.75rem;color:var(--text2);white-space:nowrap;text-align:center;margin-right:1.75rem;transition:color 0.2s}
+.co-set img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:0.6rem}
+.co-set li:hover{color:var(--text)}
+@keyframes co-scroll{to{transform:translateX(-50%)}}
+.tech-window{flex:1;min-width:0;width:100%;border:0;padding:0.25rem 0}
+.tech-window .co-track{animation-duration:45s}
+.tech-window .co-set li{width:auto;font-size:0.95rem;font-weight:600;margin-right:3rem}
+.hero-id .avatar{width:96px;height:96px}
+.hero-id .avatar-meta{font-size:0.9rem}.hero-id .avatar-meta strong{font-size:1.15rem}
+.btn-email{text-transform:none;letter-spacing:0}
+.problems-section{border-bottom:1px solid var(--border)}
+.problems-section .section-sub{margin-bottom:2rem}
+.problem-list{list-style:none;max-width:980px;border-top:1px solid var(--border2)}
+.problem-list li{border-bottom:1px solid var(--border2)}
+.problem-list a{display:flex;justify-content:space-between;align-items:baseline;gap:2rem;padding:1.15rem 0;color:var(--text);text-decoration:none;font-size:1.05rem;transition:color 0.2s}
+.problem-list a:hover{color:var(--accent)}
+.problem-list em{font-style:normal;font-size:0.82rem;color:var(--accent);white-space:nowrap}
+.case-card{scroll-margin-top:90px}
+.subscribe-form input{min-width:0}
+.foot-note{padding:0 4rem 2rem;background:var(--bg2);font-size:0.72rem;color:var(--text2);line-height:1.7;text-align:center}
+@media(max-width:900px){.co-section{padding:2rem 1.5rem}.problem-list a{flex-direction:column;gap:0.35rem}.case-card{scroll-margin-top:125px}.co-set li{width:128px;margin-right:1.25rem}.foot-note{padding:0 1.5rem 2rem}}
+@media (prefers-reduced-motion:reduce){.co-window{-webkit-mask-image:none;mask-image:none}.co-track{animation:none;width:auto}.co-set{flex-wrap:wrap;justify-content:center;gap:0.75rem 2.5rem;flex-shrink:1}.co-set li{margin-right:0}.co-set[aria-hidden]{display:none}}
 </style>
 </head>
 <body>
@@ -412,7 +442,10 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
     <span class="float-tag" style="top:52%;right:13%">GitHub Actions</span>
     <span class="float-tag" style="top:60%;right:3%">AWS</span>
   </div>
-  <div class="hero-eyebrow"><span class="eyebrow-dot"></span>Cloud &amp; AI Architecture</div>
+  <div class="about-head hero-id">
+    <div class="avatar"><img src="assets/riverfall-ai-mark.png" alt="Riverfall AI logo" width="84" height="84"></div>
+    <div class="avatar-meta"><strong>Madhukar Prasad</strong>Riverfall AI &middot; Cloud &amp; AI Architect &middot; Pune, India</div>
+  </div>
   <h1 class="hero-title">Turning cloud ambition into <em>production-grade</em> AI systems</h1>
   <p class="hero-sub">Azure &amp; AWS architecture, agentic AI, MLOps, Zero Trust and FinOps — from 20+ years of hands-on enterprise delivery across the USA, UK, Europe and Asia.</p>
   <div class="hero-actions">
@@ -439,25 +472,88 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
   </div>
 </section>
 
-<!-- TECH STRIP -->
+<!-- EMPLOYER / CLIENT LOGO STRIP -->
+<section class="co-section" aria-label="Employers, clients and education">
+  <div class="co-strip">
+    <p class="co-label">Employers, clients &amp; education</p>
+    <div class="co-window">
+      <!-- The second list is a copy that makes the loop seamless. Edit both lists together. -->
+      <div class="co-track">
+        <ul class="co-set">
+          <li><img src="assets/logos/harbinger-group.png" alt="" width="160" height="90">Harbinger Group</li>
+          <li><img src="assets/logos/ch-robinson.png" alt="" width="160" height="90">C.H. Robinson</li>
+          <li><img src="assets/logos/jb-hunt.png" alt="" width="160" height="90">J.B. Hunt</li>
+          <li><img src="assets/logos/bcg.png" alt="" width="160" height="90">BCG</li>
+          <li><img src="assets/logos/chevron.png" alt="" width="160" height="90">Chevron</li>
+          <li><img src="assets/logos/smiledirectclub.png" alt="" width="160" height="90">SmileDirectClub</li>
+          <li><img src="assets/logos/hcltech.png" alt="" width="160" height="90">HCLTech</li>
+          <li><img src="assets/logos/mindtree.png" alt="" width="160" height="90">Mindtree</li>
+          <li><img src="assets/logos/fujitsu.png" alt="" width="160" height="90">Fujitsu</li>
+          <li><img src="assets/logos/infinite.png" alt="" width="160" height="90">Infinite</li>
+          <li><img src="assets/logos/allied-digital.png" alt="" width="160" height="90">Allied Digital</li>
+          <li><img src="assets/logos/mastek.png" alt="" width="160" height="90">Mastek</li>
+          <li><img src="assets/logos/walton-college.png" alt="" width="160" height="90">Walton College</li>
+        </ul>
+        <ul class="co-set" aria-hidden="true">
+          <li><img src="assets/logos/harbinger-group.png" alt="" width="160" height="90">Harbinger Group</li>
+          <li><img src="assets/logos/ch-robinson.png" alt="" width="160" height="90">C.H. Robinson</li>
+          <li><img src="assets/logos/jb-hunt.png" alt="" width="160" height="90">J.B. Hunt</li>
+          <li><img src="assets/logos/bcg.png" alt="" width="160" height="90">BCG</li>
+          <li><img src="assets/logos/chevron.png" alt="" width="160" height="90">Chevron</li>
+          <li><img src="assets/logos/smiledirectclub.png" alt="" width="160" height="90">SmileDirectClub</li>
+          <li><img src="assets/logos/hcltech.png" alt="" width="160" height="90">HCLTech</li>
+          <li><img src="assets/logos/mindtree.png" alt="" width="160" height="90">Mindtree</li>
+          <li><img src="assets/logos/fujitsu.png" alt="" width="160" height="90">Fujitsu</li>
+          <li><img src="assets/logos/infinite.png" alt="" width="160" height="90">Infinite</li>
+          <li><img src="assets/logos/allied-digital.png" alt="" width="160" height="90">Allied Digital</li>
+          <li><img src="assets/logos/mastek.png" alt="" width="160" height="90">Mastek</li>
+          <li><img src="assets/logos/walton-college.png" alt="" width="160" height="90">Walton College</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STRIP (second list is a copy that makes the loop seamless) -->
 <div class="logo-strip">
   <span class="strip-label">Tech stack</span>
-  <div class="strip-items">
-    <span class="strip-tech">Azure</span>
-    <span class="strip-tech">AWS</span>
-    <span class="strip-tech">Kubernetes</span>
-    <span class="strip-tech">Terraform</span>
-    <span class="strip-tech">Azure ML</span>
-    <span class="strip-tech">Azure OpenAI</span>
-    <span class="strip-tech">AI Foundry</span>
-    <span class="strip-tech">MLflow</span>
-    <span class="strip-tech">GitHub Actions</span>
-    <span class="strip-tech">Docker</span>
-    <span class="strip-tech">Prometheus</span>
-    <span class="strip-tech">Grafana</span>
-    <span class="strip-tech">Python</span>
-    <span class="strip-tech">EKS</span>
-    <span class="strip-tech">CloudWatch</span>
+  <div class="co-window tech-window">
+    <div class="co-track">
+      <ul class="co-set">
+        <li>Azure</li>
+        <li>AWS</li>
+        <li>Kubernetes</li>
+        <li>Terraform</li>
+        <li>Azure ML</li>
+        <li>Azure OpenAI</li>
+        <li>AI Foundry</li>
+        <li>MLflow</li>
+        <li>GitHub Actions</li>
+        <li>Docker</li>
+        <li>Prometheus</li>
+        <li>Grafana</li>
+        <li>Python</li>
+        <li>EKS</li>
+        <li>CloudWatch</li>
+      </ul>
+      <ul class="co-set" aria-hidden="true">
+        <li>Azure</li>
+        <li>AWS</li>
+        <li>Kubernetes</li>
+        <li>Terraform</li>
+        <li>Azure ML</li>
+        <li>Azure OpenAI</li>
+        <li>AI Foundry</li>
+        <li>MLflow</li>
+        <li>GitHub Actions</li>
+        <li>Docker</li>
+        <li>Prometheus</li>
+        <li>Grafana</li>
+        <li>Python</li>
+        <li>EKS</li>
+        <li>CloudWatch</li>
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -474,6 +570,20 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
     <span class="strip-tech">Nonprofit</span>
   </div>
 </div>
+
+<!-- PROBLEMS -->
+<section class="section problems-section" id="problems">
+  <h2 class="section-title">Problems I've worked on</h2>
+  <p class="section-sub">If one of these sounds familiar, the case study shows what I did about it.</p>
+  <ul class="problem-list">
+    <li><a href="#case-01"><span>You have a disaster recovery plan, but nobody has tested a failover.</span><em>Cross-region DR &rarr;</em></a></li>
+    <li><a href="#case-05"><span>Models take six months to get from a notebook to production.</span><em>MLOps at scale &rarr;</em></a></li>
+    <li><a href="#case-04"><span>Your Azure estate grew quickly and nobody can list the security risks.</span><em>Azure assessment &rarr;</em></a></li>
+    <li><a href="#case-02"><span>Every data science team sets up its ML workspace a different way.</span><em>MLOps platform &rarr;</em></a></li>
+    <li><a href="#case-06"><span>Client, vendor and internal teams share one cloud, and no one owns the gaps.</span><em>NIST assessment &rarr;</em></a></li>
+    <li><a href="#case-03"><span>Your APIs need to reach on-premises SAP without being open to the internet.</span><em>Private networking &rarr;</em></a></li>
+  </ul>
+</section>
 
 <!-- SERVICES -->
 <section class="section" id="services">
@@ -524,56 +634,56 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
   <div class="section-label">Real work</div>
   <h2 class="section-title">Case studies</h2>
   <div class="cases-grid">
-    <div class="case-card">
+    <div class="case-card" id="case-01">
       <div class="case-index">01</div>
       <div class="case-client">Healthcare &middot; US &middot; via Harbinger Group</div>
       <h3 class="case-title">Cross-region disaster recovery for an IIS-based Azure platform</h3>
       <p class="case-desc">Architected ASR failover for 8+ VMs (Web, SQL, Admin, Asset) across South Central &rarr; North Central US. Designed staged failover sequencing with validated replication health and full test failover.</p>
       <div class="case-result"><span class="result-dot"></span>RPO &lt;15 min &middot; RTO &lt;1 hr achieved</div>
     </div>
-    <div class="case-card">
+    <div class="case-card" id="case-02">
       <div class="case-index">02</div>
       <div class="case-client">Logistics &middot; US &middot; C.H. Robinson</div>
       <h3 class="case-title">Enterprise MLOps platform for a global supply chain leader</h3>
       <p class="case-desc">Built and managed 100+ Azure ML workspaces across 4 environments. Standardized CI/CD with GitHub Actions and Terraform for reproducible, secure ML deployments at scale, and built FastAPI inference services on AKS with zero-downtime rolling updates and horizontal scaling.</p>
       <div class="case-result"><span class="result-dot"></span>~15% cloud cost reduction achieved</div>
     </div>
-    <div class="case-card">
+    <div class="case-card" id="case-03">
       <div class="case-index">03</div>
-      <div class="case-client">Energy &middot; US &middot; via BCG Digital Ventures</div>
+      <div class="case-client">Utility &middot; US &middot; via BCG Digital Ventures</div>
       <h3 class="case-title">Securing Azure APIM within VNets for a digital transformation</h3>
       <p class="case-desc">Designed a hub-and-spoke network with VNet peering and VPN for hybrid connectivity to on-premises SAP. Automated Terraform modules for APIM and spoke VNets, and moved three business-critical applications into private networking with Zero Trust guardrails and NSG policies.</p>
       <div class="case-result"><span class="result-dot"></span>Enterprise security compliance met</div>
     </div>
-    <div class="case-card">
+    <div class="case-card" id="case-04">
       <div class="case-index">04</div>
       <div class="case-client">Nonprofit &middot; Global &middot; via Riverfall AI</div>
       <h3 class="case-title">End-to-end Azure assessment and modernization roadmap</h3>
       <p class="case-desc">Inventoried 200+ Azure resources across VMs, storage, SQL, web apps, Cosmos DB, and API Management. Identified 55 high-impact security risks and recommended hub-spoke segmentation, Azure Firewall, Private Endpoints and IAM hardening (MFA, RBAC, Conditional Access) with Defender for Cloud and Sentinel. Delivered a 4-stage, 12+ month roadmap across 9+ workstreams, aligned to Microsoft CAF, SOC 2 and ISO 27001.</p>
       <div class="case-result"><span class="result-dot"></span>Roadmap delivered &middot; FinOps quick wins projected to cut compute costs 30&ndash;50%</div>
     </div>
-    <div class="case-card">
+    <div class="case-card" id="case-05">
       <div class="case-index">05</div>
       <div class="case-client">Food Processing &middot; US &middot; via Riverfall AI</div>
       <h3 class="case-title">Scaling an MLOps platform from pilot to company-wide production</h3>
       <p class="case-desc">Built CI/CD/CT pipelines on Azure ML and MLflow, added drift monitoring and automated retraining, and hardened AKS model serving with Terraform-provisioned RBAC, managed identities and private networking.</p>
       <div class="case-result"><span class="result-dot"></span>Model deployment ~6 months &rarr; under 3 weeks &middot; 99% adoption</div>
     </div>
-    <div class="case-card">
+    <div class="case-card" id="case-06">
       <div class="case-index">06</div>
       <div class="case-client">Digital Publishing &middot; US &middot; via Harbinger Group</div>
       <h3 class="case-title">NIST-aligned security assessment of a multi-vendor Azure estate</h3>
       <p class="case-desc">Assessed a 70+ resource Azure estate shared by client, vendor and internal teams, using Defender for Cloud gap analysis. Scoped 9+ remediation workstreams and presented the roadmap to executives.</p>
       <div class="case-result"><span class="result-dot"></span>9+ remediation workstreams scoped &middot; quick wins projected to cut compute costs 30&ndash;50%</div>
     </div>
-    <div class="case-card">
+    <div class="case-card" id="case-07">
       <div class="case-index">07</div>
       <div class="case-client">Logistics &middot; US &middot; Transportation enterprise</div>
       <h3 class="case-title">Cloud-native CI/CD and AKS adoption across 25+ applications</h3>
       <p class="case-desc">Built YAML pipelines in Azure DevOps to containerise and deploy applications to AKS, and provisioned Azure DevTest Labs with reusable VM and SQL images for 25+ apps. Ran migrations with Azure Migrate and Site Recovery, rightsizing VMs and storage across regions.</p>
       <div class="case-result"><span class="result-dot"></span>~25% improvement in system reliability</div>
     </div>
-    <div class="case-card">
+    <div class="case-card" id="case-08">
       <div class="case-index">08</div>
       <div class="case-client">Consumer Healthcare &middot; US &middot; Multi-region platform</div>
       <h3 class="case-title">Multi-region network and edge security on Azure</h3>
@@ -720,9 +830,7 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
     <div class="section-label">About</div>
     <h2 class="about-title">Architect by trade.<br>Engineer at heart.</h2>
     <div class="about-head">
-      <!-- To use a photo: add assets/headshot.jpg and replace "MP" with
-           <img src="assets/headshot.jpg" alt="Madhukar Prasad"> -->
-      <div class="avatar" role="img" aria-label="Madhukar Prasad">MP</div>
+      <div class="avatar"><img src="assets/riverfall-ai-mark.png" alt="" width="84" height="84"></div>
       <div class="avatar-meta"><strong>Madhukar Prasad</strong>Cloud &amp; AI Architect · Azure &amp; AWS</div>
     </div>
     <p class="about-body">I like the hard middle of cloud work: the part after the architecture diagram and before production, where networking, identity, cost and ML pipelines all have to agree. I listen first, say plainly what I'd change, and leave teams with automation they can run without me.</p>
@@ -813,7 +921,8 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
   <h2 class="cta-title">Into cloud, <em>MLOps</em><br>or agentic AI?</h2>
   <p class="cta-sub">I write about what I've actually built — landing zones, ML pipelines, Zero Trust and FinOps. Follow along or connect on LinkedIn.</p>
   <div class="cta-row">
-    <a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/" target="_blank" rel="noopener" class="btn-primary">Connect on LinkedIn</a>
+    <a href="mailto:madhukarp31@gmail.com" class="btn-primary btn-email">madhukarp31@gmail.com</a>
+    <a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/" target="_blank" rel="noopener" class="btn-ghost">Connect on LinkedIn</a>
     <a href="https://medium.com/@madhukarp31" target="_blank" rel="noopener" class="btn-ghost">Read on Medium</a>
   </div>
   <div class="subscribe-row">
@@ -838,6 +947,7 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
     <a href="https://medium.com/feed/@madhukarp31" target="_blank">RSS</a>
   </div>
 </footer>
+<p class="foot-note">Names and logos are trademarks of their respective owners. They are shown only to describe my past work and education and do not imply affiliation or endorsement.</p>
 
 <script>try{document.getElementById("yr").textContent=new Date().getFullYear()}catch(e){}</script>
 </body>
