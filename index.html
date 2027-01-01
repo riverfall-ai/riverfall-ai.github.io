@@ -370,6 +370,15 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
   .hero-stat{border-right:none;border-bottom:1px solid var(--border)}
   .hero-stat:last-child{border-bottom:none}
 }
+/* About: aligned date / role rows */
+.about-section{align-items:start}
+.cred-row>div:last-child{flex:1;min-width:0}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:9.5rem 1fr;gap:0.15rem 1rem;padding:0.55rem 0;border-bottom:1px solid var(--border)}
+.tl li:last-child{border-bottom:none;padding-bottom:0}
+.tl-date{font-size:0.76rem;color:var(--text2);line-height:1.6}
+.tl b{display:block;color:var(--text);font-weight:600}
+@media(max-width:600px){.tl li{grid-template-columns:1fr}}
 /* FAQ */
 .faq-section{border-top:1px solid var(--border)}
 .faq-list{max-width:820px;display:flex;flex-direction:column;gap:0.75rem;margin-top:2rem}
@@ -491,24 +500,38 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
   </div>
   <div class="about-right">
     <div class="cred-row">
-      <div class="cred-ico">🎓</div>
+      <div class="cred-ico">🧭</div>
       <div>
-        <div class="cred-label">Education</div>
-        <div class="cred-value">Master of Information Systems (Cybersecurity), Sam M. Walton College of Business, University of Arkansas, USA (2021 – 2024) &middot; Graduate Certificate in Business Analytics, University of Arkansas (2021 – 2022) &middot; MBA (Information Systems), Sikkim Manipal University (2011 – 2013) &middot; PGP Cloud Computing, Great Lakes Executive Learning (2024 – 2025)</div>
+        <div class="cred-label">Experience</div>
+        <div class="cred-value"><ul class="tl">
+          <li><span class="tl-date">Sep 2026 – now</span><span><b>Senior Cloud &amp; AI Architect</b>Genpact</span></li>
+          <li><span class="tl-date">May – Sep 2026</span><span><b>Senior Tech Lead</b>Harbinger Group</span></li>
+          <li><span class="tl-date">Oct 2025 – Mar 2026</span><span><b>Senior Consultant</b>Harbinger Group (independent contract)</span></li>
+          <li><span class="tl-date">Aug 2023 – Jul 2025</span><span><b>Founder</b>Riverfall AI (part-time independent consulting)</span></li>
+          <li><span class="tl-date">2022 – 2023</span><span><b>Senior Cloud Engineer</b>C.H. Robinson</span></li>
+          <li><span class="tl-date">2016 – 2022</span><span><b>Cloud &amp; infrastructure consulting</b>USA</span></li>
+          <li><span class="tl-date">2003 – 2016</span><span><b>Global delivery roles</b>India, UK &amp; USA</span></li>
+        </ul></div>
       </div>
     </div>
     <div class="cred-row">
       <div class="cred-ico">📜</div>
       <div>
         <div class="cred-label">Certifications</div>
-        <div class="cred-value">Azure Solutions Architect Expert · DevOps Engineer Expert · SC-500 · SC-300 · AI-300 · AI-103 · GH-300 · AWS Solutions Architect – Associate · Terraform Associate &mdash; 13 active in total. <a href="#certifications" style="color:var(--accent);text-decoration:none">See all certifications →</a></div>
+        <div class="cred-value"><div class="chips"><span class="chip az">Azure Solutions Architect Expert</span><span class="chip az">DevOps Engineer Expert</span><span class="chip az">Cloud &amp; AI Security Engineer</span><span class="chip az">Identity &amp; Access Administrator</span><span class="chip az">ML Operations Engineer</span><span class="chip az">Azure AI Apps &amp; Agents Developer</span><span class="chip az">GitHub Copilot</span><span class="chip aws">AWS Solutions Architect – Associate</span><span class="chip oth">Terraform Associate</span></div>
+        <p class="chips-note">13 active in total. <a href="#certifications">See all certifications →</a></p></div>
       </div>
     </div>
     <div class="cred-row">
-      <div class="cred-ico">🧭</div>
+      <div class="cred-ico">🎓</div>
       <div>
-        <div class="cred-label">Experience</div>
-        <div class="cred-value">Sep 2026 – now &middot; Senior Cloud &amp; AI Architect, Genpact<br>May – Sep 2026 &middot; Senior Tech Lead, Harbinger Group<br>Oct 2025 – Mar 2026 &middot; Senior Consultant, Harbinger Group (independent contract)<br>Aug 2023 – Jul 2025 &middot; Founder, Riverfall AI (part-time independent consulting)<br>2022 – 23 &middot; Senior Cloud Engineer, C.H. Robinson<br>2016 – 22 &middot; Cloud &amp; infrastructure consulting, USA<br>2003 – 16 &middot; Global delivery roles, India, UK &amp; USA</div>
+        <div class="cred-label">Education</div>
+        <div class="cred-value"><ul class="tl">
+          <li><span class="tl-date">2024 – 2025</span><span><b>PGP, Cloud Computing</b>Great Lakes Executive Learning</span></li>
+          <li><span class="tl-date">2021 – 2024</span><span><b>Master of Information Systems (Cybersecurity)</b>Sam M. Walton College of Business, University of Arkansas, USA</span></li>
+          <li><span class="tl-date">2021 – 2022</span><span><b>Graduate Certificate, Business Analytics</b>University of Arkansas, USA</span></li>
+          <li><span class="tl-date">2011 – 2013</span><span><b>MBA, Information Systems</b>Sikkim Manipal University</span></li>
+        </ul></div>
       </div>
     </div>
     <div class="cred-row">
