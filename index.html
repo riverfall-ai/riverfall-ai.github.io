@@ -420,6 +420,30 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
 .foot-note{padding:0 4rem 2rem;background:var(--bg2);font-size:0.72rem;color:var(--text2);line-height:1.7;text-align:center}
 @media(max-width:900px){.co-section{padding:2rem 1.5rem}.problem-list a{flex-direction:column;gap:0.35rem}.case-card{scroll-margin-top:125px}.co-set li{width:128px;margin-right:1.25rem}.foot-note{padding:0 1.5rem 2rem}}
 @media (prefers-reduced-motion:reduce){.co-window{-webkit-mask-image:none;mask-image:none}.co-track{animation:none;width:auto}.co-set{flex-wrap:wrap;justify-content:center;gap:0.75rem 2.5rem;flex-shrink:1}.co-set li{margin-right:0}.co-set[aria-hidden]{display:none}}
+/* Case numbers: small, clear of the text */
+.case-index{font-size:1.5rem;top:2.2rem;right:2rem;color:var(--text3)}
+.case-client,.case-title{padding-right:3rem}
+/* Collapsible extra case studies */
+.more-cases{margin-top:1.25rem}
+.more-cases summary{cursor:pointer;list-style:none;display:inline-block;border:1px solid var(--border2);border-radius:4px;padding:0.75rem 1.5rem;font-size:0.8rem;color:var(--accent);font-weight:600;letter-spacing:0.05em}
+.more-cases summary::-webkit-details-marker{display:none}
+.more-cases summary:hover{border-color:var(--accent)}
+.more-cases summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.more-cases .cases-grid{margin-top:1.25rem}
+.more-cases:not([open]) .mc-less,.more-cases[open] .mc-more{display:none}
+/* Recommendations */
+.rec-section{border-top:1px solid var(--border)}
+.rec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2.5rem}
+.rec-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:2rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.75rem}
+.rec-card blockquote{font-size:0.92rem;color:var(--text);line-height:1.8;font-weight:300}
+.rec-card blockquote::before{content:"\201C"}.rec-card blockquote::after{content:"\201D"}
+.rec-card figcaption{font-size:0.8rem;color:var(--text2);line-height:1.6}
+.rec-card b{display:block;color:var(--text);font-size:0.92rem;font-weight:600}
+.rec-card small{display:block;font-size:0.74rem;color:var(--accent)}
+.rec-more{margin-top:1.75rem}
+@media(max-width:900px){.rec-grid{grid-template-columns:1fr}}
+/* Phone menu: fade on the right shows there is more to swipe */
+@media(max-width:720px){.nav-links{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}.nav-links .nav-cta{margin-right:3.5rem}}
 </style>
 </head>
 <body>
@@ -478,6 +502,52 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
     <div class="hero-stat">
       <div class="stat-num">~15%</div>
       <div class="stat-label">Cost reduction, one MLOps platform</div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPLOYER / CLIENT LOGO STRIP -->
+<section class="co-section" aria-label="Employers, clients and education">
+  <div class="co-strip">
+    <p class="co-label">Employers, clients &amp; education</p>
+    <div class="co-window">
+      <!-- The second list is a copy that makes the loop seamless. Edit both lists together. -->
+      <div class="co-track">
+        <ul class="co-set">
+          <li><img src="assets/logos/harbinger-group.png" alt="" width="160" height="90">Harbinger Group<small>Employer</small></li>
+          <li><img src="assets/logos/ch-robinson.png" alt="" width="160" height="90">C.H. Robinson<small>Employer</small></li>
+          <li><img src="assets/logos/bcg.png" alt="" width="160" height="90">BCG<small>Client</small></li>
+          <li><img src="assets/logos/smiledirectclub.png" alt="" width="160" height="90">SmileDirectClub<small>Client</small></li>
+          <li><img src="assets/logos/kpmg.png" alt="" width="160" height="90">KPMG US<small>Client</small></li>
+          <li><img src="assets/logos/chevron.png" alt="" width="160" height="90">Chevron<small>Client</small></li>
+          <li><img src="assets/logos/hcltech.png" alt="" width="160" height="90">HCLTech<small>Employer</small></li>
+          <li><img src="assets/logos/mindtree.png" alt="" width="160" height="90">Mindtree<small>Employer</small></li>
+          <li><img src="assets/logos/fujitsu.png" alt="" width="160" height="90">Fujitsu<small>Employer</small></li>
+          <li><img src="assets/logos/infinite.png" alt="" width="160" height="90">Infinite<small>Employer</small></li>
+          <li><img src="assets/logos/allied-digital.png" alt="" width="160" height="90">Allied Digital<small>Employer</small></li>
+          <li><img src="assets/logos/ibm.png" alt="" width="160" height="90">Network Solutions<br>(an IBM company)<small>Employer</small></li>
+          <li><img src="assets/logos/mastek.png" alt="" width="160" height="90">Mastek<small>Employer</small></li>
+          <li><img src="assets/logos/jb-hunt.png" alt="" width="160" height="90">J.B. Hunt<small>Client</small></li>
+          <li><img src="assets/logos/walton-college.png" alt="" width="160" height="90">Walton College<small>Education</small></li>
+        </ul>
+        <ul class="co-set" aria-hidden="true">
+          <li><img src="assets/logos/harbinger-group.png" alt="" width="160" height="90">Harbinger Group<small>Employer</small></li>
+          <li><img src="assets/logos/ch-robinson.png" alt="" width="160" height="90">C.H. Robinson<small>Employer</small></li>
+          <li><img src="assets/logos/bcg.png" alt="" width="160" height="90">BCG<small>Client</small></li>
+          <li><img src="assets/logos/smiledirectclub.png" alt="" width="160" height="90">SmileDirectClub<small>Client</small></li>
+          <li><img src="assets/logos/kpmg.png" alt="" width="160" height="90">KPMG US<small>Client</small></li>
+          <li><img src="assets/logos/chevron.png" alt="" width="160" height="90">Chevron<small>Client</small></li>
+          <li><img src="assets/logos/hcltech.png" alt="" width="160" height="90">HCLTech<small>Employer</small></li>
+          <li><img src="assets/logos/mindtree.png" alt="" width="160" height="90">Mindtree<small>Employer</small></li>
+          <li><img src="assets/logos/fujitsu.png" alt="" width="160" height="90">Fujitsu<small>Employer</small></li>
+          <li><img src="assets/logos/infinite.png" alt="" width="160" height="90">Infinite<small>Employer</small></li>
+          <li><img src="assets/logos/allied-digital.png" alt="" width="160" height="90">Allied Digital<small>Employer</small></li>
+          <li><img src="assets/logos/ibm.png" alt="" width="160" height="90">Network Solutions<br>(an IBM company)<small>Employer</small></li>
+          <li><img src="assets/logos/mastek.png" alt="" width="160" height="90">Mastek<small>Employer</small></li>
+          <li><img src="assets/logos/jb-hunt.png" alt="" width="160" height="90">J.B. Hunt<small>Client</small></li>
+          <li><img src="assets/logos/walton-college.png" alt="" width="160" height="90">Walton College<small>Education</small></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -553,52 +623,6 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
       <div>
         <div class="cred-label">Email</div>
         <div class="cred-value"><a href="mailto:madhukarp31@gmail.com" style="color:var(--accent);text-decoration:none">madhukarp31@gmail.com</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EMPLOYER / CLIENT LOGO STRIP -->
-<section class="co-section" aria-label="Employers, clients and education">
-  <div class="co-strip">
-    <p class="co-label">Employers, clients &amp; education</p>
-    <div class="co-window">
-      <!-- The second list is a copy that makes the loop seamless. Edit both lists together. -->
-      <div class="co-track">
-        <ul class="co-set">
-          <li><img src="assets/logos/harbinger-group.png" alt="" width="160" height="90">Harbinger Group<small>Employer</small></li>
-          <li><img src="assets/logos/ch-robinson.png" alt="" width="160" height="90">C.H. Robinson<small>Employer</small></li>
-          <li><img src="assets/logos/bcg.png" alt="" width="160" height="90">BCG<small>Client</small></li>
-          <li><img src="assets/logos/smiledirectclub.png" alt="" width="160" height="90">SmileDirectClub<small>Client</small></li>
-          <li><img src="assets/logos/kpmg.png" alt="" width="160" height="90">KPMG US<small>Client</small></li>
-          <li><img src="assets/logos/chevron.png" alt="" width="160" height="90">Chevron<small>Client</small></li>
-          <li><img src="assets/logos/hcltech.png" alt="" width="160" height="90">HCLTech<small>Employer</small></li>
-          <li><img src="assets/logos/mindtree.png" alt="" width="160" height="90">Mindtree<small>Employer</small></li>
-          <li><img src="assets/logos/fujitsu.png" alt="" width="160" height="90">Fujitsu<small>Employer</small></li>
-          <li><img src="assets/logos/infinite.png" alt="" width="160" height="90">Infinite<small>Employer</small></li>
-          <li><img src="assets/logos/allied-digital.png" alt="" width="160" height="90">Allied Digital<small>Employer</small></li>
-          <li><img src="assets/logos/ibm.png" alt="" width="160" height="90">Network Solutions<br>(an IBM company)<small>Employer</small></li>
-          <li><img src="assets/logos/mastek.png" alt="" width="160" height="90">Mastek<small>Employer</small></li>
-          <li><img src="assets/logos/jb-hunt.png" alt="" width="160" height="90">J.B. Hunt<small>Client</small></li>
-          <li><img src="assets/logos/walton-college.png" alt="" width="160" height="90">Walton College<small>Education</small></li>
-        </ul>
-        <ul class="co-set" aria-hidden="true">
-          <li><img src="assets/logos/harbinger-group.png" alt="" width="160" height="90">Harbinger Group<small>Employer</small></li>
-          <li><img src="assets/logos/ch-robinson.png" alt="" width="160" height="90">C.H. Robinson<small>Employer</small></li>
-          <li><img src="assets/logos/bcg.png" alt="" width="160" height="90">BCG<small>Client</small></li>
-          <li><img src="assets/logos/smiledirectclub.png" alt="" width="160" height="90">SmileDirectClub<small>Client</small></li>
-          <li><img src="assets/logos/kpmg.png" alt="" width="160" height="90">KPMG US<small>Client</small></li>
-          <li><img src="assets/logos/chevron.png" alt="" width="160" height="90">Chevron<small>Client</small></li>
-          <li><img src="assets/logos/hcltech.png" alt="" width="160" height="90">HCLTech<small>Employer</small></li>
-          <li><img src="assets/logos/mindtree.png" alt="" width="160" height="90">Mindtree<small>Employer</small></li>
-          <li><img src="assets/logos/fujitsu.png" alt="" width="160" height="90">Fujitsu<small>Employer</small></li>
-          <li><img src="assets/logos/infinite.png" alt="" width="160" height="90">Infinite<small>Employer</small></li>
-          <li><img src="assets/logos/allied-digital.png" alt="" width="160" height="90">Allied Digital<small>Employer</small></li>
-          <li><img src="assets/logos/ibm.png" alt="" width="160" height="90">Network Solutions<br>(an IBM company)<small>Employer</small></li>
-          <li><img src="assets/logos/mastek.png" alt="" width="160" height="90">Mastek<small>Employer</small></li>
-          <li><img src="assets/logos/jb-hunt.png" alt="" width="160" height="90">J.B. Hunt<small>Client</small></li>
-          <li><img src="assets/logos/walton-college.png" alt="" width="160" height="90">Walton College<small>Education</small></li>
-        </ul>
       </div>
     </div>
   </div>
@@ -685,35 +709,35 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
       <div class="service-icon">☁️</div>
       <div class="service-name">Cloud Architecture</div>
       <h3 class="service-title">Enterprise-scale Azure &amp; AWS platform design</h3>
-      <p class="service-desc">Landing zones, hub-spoke networking, hybrid connectivity, DR design, and platform modernization aligned to your RPO/RTO and compliance requirements.</p>
+      <p class="service-desc">Landing zones, hybrid networking and disaster recovery designed around your recovery targets and compliance needs.</p>
       <div class="service-tags"><span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Hub-Spoke</span><span class="tag">ASR</span></div>
     </div>
     <div class="service-card">
       <div class="service-icon">🔁</div>
       <div class="service-name">MLOps &amp; ML Platforms</div>
       <h3 class="service-title">End-to-end ML pipelines from training to production</h3>
-      <p class="service-desc">Build, manage, and scale ML workspaces with CI/CD automation, model lifecycle management, experiment tracking, and drift detection — all production-grade.</p>
+      <p class="service-desc">CI/CD, model lifecycle management, experiment tracking and drift detection for ML workspaces at scale.</p>
       <div class="service-tags"><span class="tag">Azure ML</span><span class="tag">AKS</span><span class="tag">GitHub Actions</span><span class="tag">MLflow</span></div>
     </div>
     <div class="service-card">
       <div class="service-icon">🔒</div>
       <div class="service-name">Zero Trust Security</div>
       <h3 class="service-title">Identity, network &amp; workload security architecture</h3>
-      <p class="service-desc">Implement Zero Trust across IAM/RBAC, private endpoints, Managed Identity, Key Vault, policy-as-code, and Defender for Cloud with measurable security posture improvement — mapped to SOC 2 and ISO 27001 controls.</p>
+      <p class="service-desc">IAM/RBAC, private endpoints, Key Vault, policy-as-code and Defender for Cloud, mapped to SOC 2 and ISO 27001 controls.</p>
       <div class="service-tags"><span class="tag">Zero Trust</span><span class="tag">RBAC</span><span class="tag">Key Vault</span><span class="tag">NSG</span><span class="tag">SOC 2</span><span class="tag">ISO 27001</span></div>
     </div>
     <div class="service-card">
       <div class="service-icon">💰</div>
       <div class="service-name">FinOps &amp; Cost Governance</div>
       <h3 class="service-title">Cloud cost visibility, rightsizing &amp; tagging compliance</h3>
-      <p class="service-desc">Structured FinOps practice with autoscaling policies, resource governance, tagging frameworks, and actionable cost reduction — typically 10–20% realised savings within 90 days, with quick wins projected at up to 30–50% on compute.</p>
+      <p class="service-desc">Autoscaling, tagging and resource governance that make cloud costs visible and bring them down.</p>
       <div class="service-tags"><span class="tag">FinOps</span><span class="tag">Autoscaling</span><span class="tag">VMSS</span><span class="tag">Cost Mgmt</span></div>
     </div>
     <div class="service-card" style="grid-column:1 / -1">
       <div class="service-icon">🤖</div>
       <div class="service-name">GenAI, RAG &amp; Agentic AI</div>
       <h3 class="service-title">LLM and agent systems, from prototype to governed production</h3>
-      <p class="service-desc">RAG and multi-agent solutions on Azure OpenAI, AI Foundry and AI Search, built inside secure landing zones — with the guardrails GenAI needs in production: private networking, managed identity, content safety, Responsible AI controls and token-level cost governance. MLflow lifecycle management and AKS-hosted inference where custom models are involved.</p>
+      <p class="service-desc">RAG and multi-agent solutions inside secure landing zones, with private networking, content safety, Responsible AI controls and token-level cost governance.</p>
       <div class="service-tags"><span class="tag">Azure OpenAI</span><span class="tag">AI Foundry</span><span class="tag">AI Search</span><span class="tag">RAG</span><span class="tag">Multi-Agent</span><span class="tag">MLflow</span></div>
     </div>
   </div>
@@ -752,6 +776,10 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
       <p class="case-desc">Inventoried 200+ Azure resources across VMs, storage, SQL, web apps, Cosmos DB, and API Management. Identified 55 high-impact security risks and recommended hub-spoke segmentation, Azure Firewall, Private Endpoints and IAM hardening (MFA, RBAC, Conditional Access) with Defender for Cloud and Sentinel. Delivered a 4-stage, 12+ month roadmap across 9+ workstreams, aligned to Microsoft CAF, SOC 2 and ISO 27001.</p>
       <div class="case-result"><span class="result-dot"></span>Roadmap delivered &middot; FinOps quick wins projected to cut compute costs 30&ndash;50%</div>
     </div>
+  </div>
+  <details class="more-cases" id="more-cases">
+    <summary><span class="mc-more">Show 4 more case studies</span><span class="mc-less">Show fewer</span></summary>
+  <div class="cases-grid">
     <div class="case-card" id="case-05">
       <div class="case-index">05</div>
       <div class="case-client">Food Processing &middot; US &middot; via Riverfall AI</div>
@@ -781,10 +809,36 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
       <div class="case-result"><span class="result-dot"></span>Secured ingress and egress across two regions</div>
     </div>
   </div>
+  </details>
   <div class="cta-band">
     <p>Working on something similar?<span>Happy to compare notes on architecture, MLOps or agentic AI.</span></p>
     <a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/" target="_blank" rel="noopener" class="btn-primary">Connect on LinkedIn</a>
   </div>
+</section>
+
+<!-- RECOMMENDATIONS (excerpts from LinkedIn, in the authors' own words) -->
+<section class="section rec-section" id="recommendations">
+  <div class="section-label">Recommendations</div>
+  <h2 class="section-title">What colleagues say</h2>
+  <div class="rec-grid">
+    <figure class="rec-card">
+      <blockquote>I had the pleasure of working with Madhukar as a contractor on my team, and he consistently delivered. His expertise in Azure and network infrastructure was evident from day one. […] Beyond the technical work, Madhukar was professional, communicated clearly, and hit every deadline.</blockquote>
+      <figcaption><b>William Hyde</b>SVP, IT &amp; Enterprise Data, /prompt<small>Managed Madhukar at DoctorLogic (client, via Harbinger Group)</small></figcaption>
+    </figure>
+    <figure class="rec-card">
+      <blockquote>Maddy did a great job of establishing processes and change that enabled our ITSM shift. He was a consistent learner. Additionally, he built strong relationships within his team to support their needs and ongoing projects.</blockquote>
+      <figcaption><b>William Kuykendall</b>VP of E&amp;T, J.B. Hunt Transport Services<small>Managed Madhukar directly</small></figcaption>
+    </figure>
+    <figure class="rec-card">
+      <blockquote>Madhukar's ability to design and implement scalable and robust infrastructure to support the development and deployment of machine learning models was truly remarkable.</blockquote>
+      <figcaption><b>Bryce Fitzgerald</b>Platform Engineer<small>Worked with Madhukar at C.H. Robinson</small></figcaption>
+    </figure>
+    <figure class="rec-card">
+      <blockquote>Maddy is top tier Azure architect, great communication and attention to detail. We worked together for 18 months.</blockquote>
+      <figcaption><b>Michael Holder</b>Manager / Sr Backup Engineer<small>Worked with Madhukar at SmileDirectClub</small></figcaption>
+    </figure>
+  </div>
+  <p class="rec-more"><a href="https://www.linkedin.com/in/madhukar-prasad-maddy-aa678586/details/recommendations/" target="_blank" rel="noopener" class="see-all">Read all on LinkedIn &rarr;</a></p>
 </section>
 
 <!-- ARTICLES -->
@@ -900,7 +954,7 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
     <div><b>20+</b><span>Years certifying</span></div>
   </div>
   <h3 class="cert-h">Microsoft Certified · Azure &amp; GitHub</h3>
-  <div class="cert-grid"><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-303/304</span></div><div class="cc-name">Azure Solutions Architect Expert</div><div class="cc-meta">Microsoft · Valid to Dec 2027</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-400</span></div><div class="cc-name">DevOps Engineer Expert</div><div class="cc-meta">Microsoft · Valid to Feb 2028</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">SC-500</span></div><div class="cc-name">Cloud &amp; AI Security Engineer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">SC-300</span></div><div class="cc-name">Identity and Access Administrator Associate</div><div class="cc-meta">Microsoft · Dec 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-300</span></div><div class="cc-name">Machine Learning Operations Engineer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-200</span></div><div class="cc-name">Azure AI Cloud Developer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-103</span></div><div class="cc-name">Azure AI Apps &amp; Agents Developer Associate</div><div class="cc-meta">Microsoft · Oct 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">GH-300</span></div><div class="cc-name">GitHub Copilot</div><div class="cc-meta">GitHub / Microsoft · Dec 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-700</span></div><div class="cc-name">Azure Network Engineer Associate</div><div class="cc-meta">Microsoft · Renewed 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-103</span></div><div class="cc-name">Azure Administrator Associate</div><div class="cc-meta">Microsoft · Renewed annually</div></div></div>
+  <div class="cert-grid"><div class="cert-card az"><div class="cc-top"><span class="cc-code">Expert</span></div><div class="cc-name">Azure Solutions Architect Expert</div><div class="cc-meta">Microsoft · Valid to Dec 2027</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-400</span></div><div class="cc-name">DevOps Engineer Expert</div><div class="cc-meta">Microsoft · Valid to Feb 2028</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">SC-500</span></div><div class="cc-name">Cloud &amp; AI Security Engineer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">SC-300</span></div><div class="cc-name">Identity and Access Administrator Associate</div><div class="cc-meta">Microsoft · Dec 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-300</span></div><div class="cc-name">Machine Learning Operations Engineer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-200</span></div><div class="cc-name">Azure AI Cloud Developer Associate</div><div class="cc-meta">Microsoft · Nov 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AI-103</span></div><div class="cc-name">Azure AI Apps &amp; Agents Developer Associate</div><div class="cc-meta">Microsoft · Oct 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">GH-300</span></div><div class="cc-name">GitHub Copilot</div><div class="cc-meta">GitHub / Microsoft · Dec 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">AZ-700</span></div><div class="cc-name">Azure Network Engineer Associate</div><div class="cc-meta">Microsoft · Renewed 2026</div></div><div class="cert-card az"><div class="cc-top"><span class="cc-code">Associate</span></div><div class="cc-name">Azure Administrator Associate</div><div class="cc-meta">Microsoft · Renewed annually</div></div></div>
   <h3 class="cert-h">AWS Certified</h3>
   <div class="cert-grid"><div class="cert-card aws"><div class="cc-top"><span class="cc-code">SAA-C03</span></div><div class="cc-name">AWS Certified Solutions Architect – Associate</div><div class="cc-meta">AWS · Valid to Jul 2028</div></div><div class="cert-card aws"><div class="cc-top"><span class="cc-code">AIF-C01</span></div><div class="cc-name">AWS Certified AI Practitioner</div><div class="cc-meta">AWS · Valid to Oct 2028</div></div></div>
   <h3 class="cert-h">HashiCorp</h3>
@@ -978,5 +1032,10 @@ button.nav-cta{line-height:1.6;text-transform:uppercase}
 <p class="foot-note">Names and logos are trademarks of their respective owners. They are shown only to describe my past work and education and do not imply affiliation or endorsement.</p>
 
 <script>try{document.getElementById("yr").textContent=new Date().getFullYear()}catch(e){}</script>
+<script>
+/* Links such as #case-05 open the collapsed case studies first */
+(function(){function f(){var e=location.hash&&document.getElementById(location.hash.slice(1)),d=e&&e.closest("details");if(d&&!d.open){d.open=true;e.scrollIntoView()}}
+addEventListener("hashchange",f);f()})();
+</script>
 </body>
 </html>
